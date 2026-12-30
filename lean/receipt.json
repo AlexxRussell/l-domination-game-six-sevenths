@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "finished": "2026-12-30T20:16:39Z",
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "theorems": [
+    "LDomGame.exact_gammaLg_XH",
+    "LDomGame.exact_gammaLg'_XH",
+    "LDomGame.not_conjecture_6_7_connected_tree",
+    "LDomGame.infinite_connected_tree_19_22",
+    "LDomGame.infinite_disconnected_19_22",
+    "LDomGame.refutes_additive_constant"
+  ],
+  "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
+  "flags": "-t0 -j2 -DwarningAsError=true",
+  "leanchecker_fresh_seconds": {"AuditLDomGame": 27},
+  "sha256": {
+    "LDomGame/Defs.lean": "00d33d6444c7e118d489f8be87085dad04efe215653773a64d72e1f40b144e89",
+    "LDomGame/BlockX.lean": "5b18b5b9050989fb0f27225c4c1f1a5eac7a143bcd33c0cb1c5f31721e01aa1c",
+    "AuditLDomGame.lean": "f2f0b4bec8babb582d4bb2ab6a94de0f10c0699eb2fe0ed41efcfc1d0901ade6",
+    "build.sh": "374683f3c6b4aa54e1784f54ff468a0e6649c2b0eef4d4a64c2e9e599b11045a",
+    "crosscheck.sh": "a37a8487e05375007081a822afdcf5bb48df3fc76d0660fc08fbc3151e5a6b02",
+    ".build/LDomGame/Defs.olean": "3c25c465c194a271bf0e0baf0a3a4041bddeb813b1794ca46087a469d44535c9",
+    ".build/LDomGame/BlockX.olean": "5de5d688959623c3d4a3133be559b17087510ae0e29192a01ac39e669ae6b760",
+    ".build/AuditLDomGame.olean": "a1df4968d0ad4bd3da4c31b192f31bc20f1cc224f9f91e2456c0e317ec1fe654",
+    "axioms.txt": "f7069527d74692d1f3c2a8f384a208a439f4b3732f85fa51819b1f59c1d610d9"
+  }
+}

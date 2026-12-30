@@ -1,0 +1,220 @@
+{
+  "arithmetic": {
+    "6*22": 132,
+    "7*19": 133,
+    "below_at_k1_k3_k5": true,
+    "equality_at_k7": true,
+    "k7_value": 66,
+    "strict_all_9_to_1000": true,
+    "strict_even_2_to_1000": true
+  },
+  "g22_exact": {
+    "X(2K_1)|pre=0": {
+      "D": 19,
+      "S": 19,
+      "aut": 72,
+      "nodes_D": 307623,
+      "nodes_S": 275960
+    },
+    "X(2K_1)|pre=1": {
+      "D": 19,
+      "S": 19,
+      "aut": 36,
+      "nodes_D": 521727,
+      "nodes_S": 383764
+    },
+    "X(2K_1)|pre=2049": {
+      "D": 19,
+      "S": 19,
+      "aut": 72,
+      "nodes_D": 306614,
+      "nodes_S": 306724
+    },
+    "X(K_2)|pre=0": {
+      "D": 19,
+      "S": 19,
+      "aut": 72,
+      "nodes_D": 310074,
+      "nodes_S": 281546
+    },
+    "X(K_2)|pre=1": {
+      "D": 19,
+      "S": 19,
+      "aut": 36,
+      "nodes_D": 521601,
+      "nodes_S": 382979
+    },
+    "X(K_2)|pre=2049": {
+      "D": 19,
+      "S": 19,
+      "aut": 72,
+      "nodes_D": 306614,
+      "nodes_S": 306724
+    }
+  },
+  "pair_state_machine": {
+    "canon_states_per_tag": {
+      "Fresh": 1,
+      "Normal": 125,
+      "RedV": 200,
+      "RedY": 185,
+      "WaitV": 50,
+      "WaitY": 10
+    },
+    "checked_transitions": 650105
+  },
+  "sanity": {
+    "C_5": [
+      3,
+      4
+    ],
+    "K2_o_K12": [
+      3,
+      4
+    ],
+    "K3_o_K13_D": [
+      5
+    ],
+    "K_2": [
+      2,
+      2
+    ],
+    "K_2^Y": [
+      12,
+      12
+    ],
+    "P_10": [
+      7,
+      8
+    ],
+    "P_2": [
+      2,
+      2
+    ],
+    "P_3": [
+      2,
+      2
+    ],
+    "P_4": [
+      3,
+      4
+    ],
+    "P_5": [
+      4,
+      4
+    ],
+    "P_6": [
+      4,
+      5
+    ],
+    "P_7": [
+      5,
+      6
+    ],
+    "P_8": [
+      6,
+      6
+    ],
+    "P_9": [
+      6,
+      7
+    ],
+    "S(K_{1,3})|pre=0": [
+      6,
+      6
+    ],
+    "S(K_{1,3})|pre=1": [
+      6,
+      6
+    ]
+  },
+  "status": "ALL_CHECKS_PASSED",
+  "structure": {
+    "X(2K_1)": {
+      "D_formula": 19,
+      "Delta": 4,
+      "S_formula": 19,
+      "bipartite": true,
+      "delta": 1,
+      "m": 20,
+      "n": 22,
+      "tree": false
+    },
+    "X(K_1)": {
+      "D_formula": 9,
+      "Delta": 4,
+      "S_formula": 10,
+      "bipartite": true,
+      "delta": 1,
+      "m": 10,
+      "n": 11,
+      "tree": true
+    },
+    "X(K_2)": {
+      "D_formula": 19,
+      "Delta": 5,
+      "S_formula": 19,
+      "bipartite": true,
+      "delta": 1,
+      "m": 21,
+      "n": 22,
+      "tree": true
+    },
+    "X(K_3)": {
+      "D_formula": 28,
+      "Delta": 6,
+      "S_formula": 29,
+      "bipartite": false,
+      "delta": 1,
+      "m": 33,
+      "n": 33,
+      "tree": false
+    },
+    "X(P_4)": {
+      "D_formula": 38,
+      "Delta": 6,
+      "S_formula": 38,
+      "bipartite": true,
+      "delta": 1,
+      "m": 43,
+      "n": 44,
+      "tree": true
+    },
+    "X(P_6)": {
+      "D_formula": 57,
+      "Delta": 6,
+      "S_formula": 57,
+      "bipartite": true,
+      "delta": 1,
+      "m": 65,
+      "n": 66,
+      "tree": true
+    },
+    "X(P_8)": {
+      "D_formula": 76,
+      "Delta": 6,
+      "S_formula": 76,
+      "bipartite": true,
+      "delta": 1,
+      "m": 87,
+      "n": 88,
+      "tree": true
+    }
+  },
+  "t31_exact": {
+    "pre=0": [
+      9,
+      10,
+      4024,
+      1240
+    ],
+    "pre=1": [
+      9,
+      10,
+      4024,
+      1240
+    ]
+  },
+  "target": "arXiv:1807.02695 Conjecture 6.7 (Aequationes Math. 93 (2019), 1085-1109)"
+}
+REPORT_SHA256: 91c47ec571a1f7cc21ff06eb16a87ec10b6317b4586133c075f0b5c934e647d7

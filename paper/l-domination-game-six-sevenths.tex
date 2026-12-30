@@ -1,0 +1,476 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={A counterexample to the 6/7-conjecture for the L-domination game},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Graph theory, combinatorial games, L-domination game},
+  pdfkeywords={L-domination game, domination game, trees, counterexample, Continuation Principle}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Counterexample to the $6/7$-conjecture]{A counterexample to the $6/7$-conjecture for the $L$-domination game}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{30 December 2026}
+\subjclass[2020]{05C57, 05C69, 91A43}
+\keywords{$L$-domination game, domination game, trees, counterexample, Continuation Principle}
+
+\begin{document}
+
+\begin{abstract}
+Bre\v{s}ar, Bujt\'{a}s, Gologranc, Klav\v{z}ar, Ko\v{s}mrlj, Marc, Patk\'{o}s, Tuza, and Vizer conjectured that every isolate-free graph $G$ of order $n(G)$ satisfies $\gamma_{Lg}(G) \le \frac{6}{7}n(G)$, where $\gamma_{Lg}(G)$ is the game $L$-domination number.
+We disprove this conjecture with a self-contained, computer-free family of graphs.
+Let $T$ be the $11$-vertex tree formed from a root $r$ by attaching three paths of length $2$ together with a path $r\text{--}z\text{--}u\text{--}v$ and a leaf $t$ adjacent to $z$.
+For any finite simple graph $H$ on $k \ge 1$ vertices, let $X(H)$ be obtained by identifying each vertex $r \in V(H)$ with the root of a private copy of $T$, and let $A \subseteq V(H)$ be any set of premarked roots.
+We prove that $\gamma_{Lg}(X(H) \mid A) = \lfloor 19k/2 \rfloor$ and $\gamma'_{Lg}(X(H) \mid A) = \lceil 19k/2 \rceil$.
+Taking $H = K_2$ gives a connected tree on $22$ vertices with $\gamma_{Lg}(X(K_2)) = \gamma'_{Lg}(X(K_2)) = 19 > 132/7$.
+Taking $H = P_{2m}$ yields connected trees on $n = 22m$ vertices with $\gamma_{Lg}(X(P_{2m})) = 19m = \frac{19}{22}n$, so $\gamma_{Lg}(G) - \frac{6}{7}n(G)$ is unbounded above even on trees.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The domination game was introduced by Bre\v{s}ar, Klav\v{z}ar, and Rall~\cite{BKR2010}, and its famous $3/5$-conjecture was posed by Kinnersley, West, and Zamani~\cite{KWZ2013}, alongside the analogous $3/4$-conjecture for the total domination game~\cite{HKR2017}.
+In their study of the variety of domination games, Bre\v{s}ar, Bujt\'{a}s, Gologranc, Klav\v{z}ar, Ko\v{s}mrlj, Marc, Patk\'{o}s, Tuza, and Vizer~\cite{BBGK2019} introduced the $Z$-, $L$-, and $LL$-domination games, established the Continuation Principle and the $\pm 1$ difference between Dominator-start and Staller-start values, and proposed the following analogue of the $3/5$- and $3/4$-conjectures.
+
+\medskip
+\noindent\textbf{Conjecture 6.7 of~\cite{BBGK2019}.}
+\emph{If $G$ is a graph without isolated vertices, then $\gamma_{Lg}(G) \le \frac{6}{7}n(G)$.}
+\medskip
+
+In~\cite{BBGK2019}, Conjecture~6.7 was verified computationally for all trees on up to $18$ vertices, and an infinite family attaining equality was built by attaching a copy of the subdivided star $Y = S(K_{1,3})$ to each vertex of an arbitrary graph $H$.
+(Note that under the literal wording of Conjecture~6.7, the single edge $K_2$ already satisfies $\gamma_{Lg}(K_2) = 2 > 12/7$; in the spirit of the $K_2$-component exclusion for the $LL$-domination game on~\cite[p.~18]{BBGK2019}, derived from~\cite[Theorem~4.4]{BBGK2019}, our counterexamples are connected trees containing no $K_2$ component and achieving unbounded excess above $\frac{6}{7}n(G)$.)
+The smallest tree violating the conjectured bound in our construction has order $22$, only four vertices beyond the range checked in~\cite{BBGK2019}.
+
+To state the main theorem, define the $11$-vertex rooted tree $T$ with vertex set
+\[
+V(T) = \{r, x_1, y_1, x_2, y_2, x_3, y_3, z, t, u, v\}
+\]
+and edge set consisting of the five paths
+\[
+r\text{--}x_i\text{--}y_i \quad (i = 1,2,3), \qquad r\text{--}z\text{--}t, \qquad z\text{--}u\text{--}v.
+\]
+Equivalently, $T$ is the tree $T(3,1)$ shown in Figure~\ref{fig:block}.
+For any finite simple graph $H$ on $k \ge 1$ vertices, let $X(H)$ denote the rooted product obtained by taking a private copy $T_r$ of $T$ for each $r \in V(H)$, identifying its root with $r$, and retaining all edges of $H$.
+We write $\gamma_{Lg}(G \mid A)$ and $\gamma'_{Lg}(G \mid A)$ for the Dominator-start and Staller-start $L$-domination game numbers of $G$ when a vertex set $A \subseteq V(G)$ is initially marked (precise definitions are recalled in Section~\ref{sec:prelim}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_t31_xk2.pdf}
+\caption{The building block $T$ (root shaded teal, leaves shaded blue-grey) and the $22$-vertex connected tree $X(K_2)$ with $\gamma_{Lg}(X(K_2)) = \gamma'_{Lg}(X(K_2)) = 19 > 132/7$.}
+\label{fig:block}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $H$ be a finite simple graph on $k \ge 1$ vertices, and let $A \subseteq V(H)$ be any set of roots.
+Then
+\[
+\gamma_{Lg}(X(H) \mid A) = \left\lfloor \frac{19k}{2} \right\rfloor
+\qquad\text{and}\qquad
+\gamma'_{Lg}(X(H) \mid A) = \left\lceil \frac{19k}{2} \right\rceil.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:refutation}
+Conjecture~6.7 of~\cite{BBGK2019} is false.
+Specifically:
+\begin{enumerate}
+\item[(i)] The graph $X(K_2)$ is a connected tree on $22$ vertices (bipartite, planar, $\delta = 1$, $\Delta = 5$, containing no $K_2$ component) with
+\[
+\gamma_{Lg}(X(K_2)) = \gamma'_{Lg}(X(K_2)) = 19,
+\]
+and $7 \cdot 19 = 133 > 132 = 6 \cdot 22$, so $\gamma_{Lg}(X(K_2)) = \frac{19}{22}n(X(K_2)) > \frac{6}{7}n(X(K_2))$.
+\item[(ii)] For every integer $m \ge 1$, both the forest $X(\overline{K}_{2m})$ and the connected tree $X(P_{2m})$ have order $n = 22m$, minimum degree $1$, no $K_2$ component (with maximum degree $4$ for $X(\overline{K}_{2m})$, $5$ for $X(K_2)$, and $6$ for $X(P_{2m})$ when $m \ge 2$), and satisfy
+\[
+\gamma_{Lg}(G) = \gamma'_{Lg}(G) = 19m = \frac{19}{22}n(G) = \frac{6}{7}n(G) + \frac{m}{7}.
+\]
+In particular, there is no constant $C$ such that $\gamma_{Lg}(G) \le \frac{6}{7}n(G) + C$ holds for all connected trees $G$ with $n(G) \ge 2$.
+\end{enumerate}
+\end{corollary}
+
+The proof of Theorem~\ref{thm:main} is elementary and requires no computer assistance.
+Section~\ref{sec:prelim} recalls the exact game rules, establishes structural properties of $X(H)$, and records the general form of the Continuation Principle.
+Sections~\ref{sec:lower} and~\ref{sec:upper} prove the lower and upper bounds of Theorem~\ref{thm:main}, respectively, and deduce Corollary~\ref{cor:refutation}.
+Section~\ref{sec:verify} summarizes the independent computational verification and formalization.
+
+\section{Preliminaries and structure of $X(H)$}\label{sec:prelim}
+
+All graphs are finite, simple, and undirected.
+For a vertex $v$ of a graph $G$, its open and closed neighbourhoods are $N(v) = \{u \in V(G) : uv \in E(G)\}$ and $N[v] = N(v) \cup \{v\}$, respectively.
+
+Following~\cite[p.~2\,(iv) and p.~5\,(3)]{BBGK2019}, let $G$ be an isolate-free graph and let $A \subseteq V(G)$ be a set of initially marked vertices.
+Two players, Dominator (who minimizes the total number of moves) and Staller (who maximizes it), alternate choosing vertices $a_1, a_2, \dots \in V(G)$.
+After $i$ moves, let
+\begin{equation}\label{eq:rules}
+P_i = \{a_1, \dots, a_i\}, \qquad
+M_i = A \cup \bigcup_{u \in P_i} N(u), \qquad
+F_i^A = P_i \cup \{v \in V(G) : N[v] \subseteq M_i\}.
+\end{equation}
+On turn $i+1$, a vertex $v \in V(G)$ is \emph{legal} if and only if $v \notin F_i^A$; that is, $v$ has not been played previously and $N[v] \setminus M_i \neq \emptyset$.
+Playing $v$ adds $v$ to the played set and marks its \emph{open} neighbourhood $N(v)$.
+Notice that the legality test uses the closed neighbourhood $N[v]$, whereas playing a vertex marks only its open neighbourhood $N(v)$; a legal move may mark no new vertices (if only $v$ itself in $N[v]$ is unmarked), and a vertex in $A$ may still be played if some neighbour is unmarked.
+Unlike the $LL$-domination game, vertices cannot be repeated.
+The game terminates when $F_i^A = V(G)$, and its length is the total number of moves played.
+When both players play optimally, the length of the Dominator-start game ($D$-game) is denoted $\gamma_{Lg}(G \mid A)$, and the length of the Staller-start game ($S$-game) is denoted $\gamma'_{Lg}(G \mid A)$.
+For $A = \emptyset$ we write $\gamma_{Lg}(G)$ and $\gamma'_{Lg}(G)$.
+
+Three elementary consequences of~\eqref{eq:rules} will be used repeatedly:
+\begin{enumerate}
+\item[(a)] \emph{Monotonicity:} As $i$ increases, $P_i$, $M_i$, and $F_i^A$ can only grow, so once a vertex becomes forbidden it never becomes legal again.
+\item[(b)] \emph{Termination criterion:} Since $G$ has no isolated vertices, the game ends if and only if $M_i = V(G)$. Indeed, if $w \in V(G) \setminus M_i$, pick any neighbour $u$ of $w$; then $u \notin P_i$ (otherwise $w \in N(u) \subseteq M_i$) and $w \in N[u] \setminus M_i$, so $u$ is legal.
+\item[(c)] \emph{Mandatory leaf supports:} If $\ell$ is a leaf outside $A$ with unique neighbour $w$, then $w$ must be played in every completed game, since $w$ is the only vertex whose open neighbourhood contains $\ell$.
+\end{enumerate}
+
+For any finite simple graph $H$ on $k \ge 1$ vertices, the graph $X(H)$ has $|V(X(H))| = 11k$ and $|E(X(H))| = 10k + |E(H)|$.
+Each non-root vertex of a copy $T_r$ has degree at most $3$ (specifically, $\deg(z) = 3$, $\deg(x_i) = \deg(u) = 2$, and the five vertices $y_1, y_2, y_3, t, v$ are leaves), while the root $r$ has degree $4 + \deg_H(r)$.
+Thus $\delta(X(H)) = 1$, $\Delta(X(H)) = 4 + \Delta(H)$, and $X(H)$ has no isolated vertices and no $K_2$ component.
+Because each copy $T_r$ is a tree attached to $H$ at a single vertex $r$, the graph $X(H)$ is a tree whenever $H$ is a tree, and bipartite whenever $H$ is bipartite.
+
+Although Theorem~\ref{thm:main} proves the lower bound directly for every $A \subseteq V(H)$, we also record the general Continuation Principle (cf.~\cite[Theorem~2.1(iii)]{BBGK2019}) to explain the boundary-premarking viewpoint.
+
+\begin{proposition}[Continuation Principle]\label{prop:cont}
+Let $G$ be an isolate-free graph, and consider two positions $(M_1, F_1)$ and $(M_2, F_2)$ arising from~\eqref{eq:rules} with the same player to move, where $M_2 \subseteq M_1$ and $F_2 \subseteq F_1$.
+Then the optimal remaining game length from $(M_1, F_1)$ is at most that from $(M_2, F_2)$.
+In particular, if $B \subseteq A \subseteq V(G)$, then $\gamma_{Lg}(G \mid A) \le \gamma_{Lg}(G \mid B)$ and $\gamma'_{Lg}(G \mid A) \le \gamma'_{Lg}(G \mid B)$.
+\end{proposition}
+
+\begin{proof}
+We induct on $|V(G) \setminus F_1| + |V(G) \setminus F_2|$.
+If $F_1 = V(G)$, the remaining length from $(M_1, F_1)$ is $0$ and the bound holds trivially.
+Otherwise $F_1 \neq V(G)$, hence $F_2 \subseteq F_1$ forces $F_2 \neq V(G)$ as well.
+Write $Q(S) = \{w \in V(G) : N[w] \subseteq S\}$, noting that $S' \subseteq S$ implies $Q(S') \subseteq Q(S)$ and that playing a legal move $a$ updates $(M, F)$ to $(M \cup N(a), F \cup \{a\} \cup Q(M \cup N(a)))$.
+
+If Staller is to move, let $a \in V(G) \setminus F_1$ be any legal move in position~1.
+Since $F_2 \subseteq F_1$, the move $a$ is also legal in position~2.
+Playing $a$ in both positions yields $(M_1 \cup N(a), F_1')$ and $(M_2 \cup N(a), F_2')$ with $M_2 \cup N(a) \subseteq M_1 \cup N(a)$ and $F_2' \subseteq F_1'$.
+By induction, the remaining length after $a$ in position~1 is at most that in position~2; taking the maximum over legal moves $a$ in position~1 proves the claim.
+
+If Dominator is to move, let $b \in V(G) \setminus F_2$ be an optimal move in position~2.
+If $b \notin F_1$, then Dominator plays $b$ in position~1 as well, preserving both inclusions and concluding by induction.
+If instead $b \in F_1$, then whether $b$ was previously played in position~1 (so $N(b) \subseteq M_1$) or satisfied $N[b] \subseteq M_1$, we have $M_2 \cup N(b) \subseteq M_1$ and therefore the updated forbidden set $F_2'$ of position~2 still satisfies $F_2' \subseteq F_1$.
+Dominator plays any legal move $a \notin F_1$ in position~1; by monotonicity this gives $(M_1', F_1')$ with $M_2 \cup N(b) \subseteq M_1 \subseteq M_1'$ and $F_2' \subseteq F_1 \subseteq F_1'$.
+Applying the induction hypothesis shows that the remaining length from $(M_1, F_1)$ is at most $1$ plus the remaining length from position~2 after $b$, completing the proof.
+\end{proof}
+
+\begin{remark}
+Because all edges of $H$ have both endpoints in $V(H)$, premarking $A = V(H)$ renders the edges of $H$ invisible in both the legality test and the marking update of~\eqref{eq:rules}.
+By Proposition~\ref{prop:cont}, $\gamma_{Lg}(X(H) \mid A) \ge \gamma_{Lg}(X(H) \mid V(H))$ for every $A \subseteq V(H)$, so the lower bound reduces to the disjoint union $X(\overline{K}_k) \mid V(H)$.
+In Section~\ref{sec:lower} we run the pairing strategy directly on $X(H) \mid A$, since it does not depend on marks at roots or on inter-copy edges.
+Notice also that equality $\gamma_{Lg}(X(K_2)) = \gamma'_{Lg}(X(K_2)) = 19$ alone would not imply additivity over disjoint copies without a pairing or pass-game argument.
+\end{remark}
+
+\section{Lower bound}\label{sec:lower}
+
+Fix a finite simple graph $H$ on $k \ge 1$ vertices and a premarked root set $A \subseteq V(H)$.
+We prove that Staller can force at least $\lfloor 19k/2 \rfloor$ moves in the $D$-game and at least $\lceil 19k/2 \rceil$ moves in the $S$-game on $X(H) \mid A$.
+
+Within a single copy $T_r$ of $T$, none of the ten non-root vertices belongs to $A$ or is adjacent to any vertex outside $T_r$.
+This yields the following exact legality criteria.
+
+\begin{lemma}\label{lem:legality}
+Let $P$ be the current set of played vertices in $X(H) \mid A$, and consider any copy $T_r$ with vertices labelled $r, x_1, y_1, x_2, y_2, x_3, y_3, z, t, u, v$.
+\begin{enumerate}
+\item[(i)] An unplayed leaf $y_i$ ($i \in \{1,2,3\}$) is illegal if and only if both $r$ and $x_i$ lie in $P$.
+\item[(ii)] An unplayed leaf $v$ is illegal if and only if both $z$ and $u$ lie in $P$.
+\item[(iii)] An unplayed leaf $t$ is illegal if and only if $z \in P$ and $\{r, u\} \cap P \neq \emptyset$.
+\end{enumerate}
+In particular, the legality of $y_1, y_2, y_3, v, t$ inside $T_r$ depends only on $P \cap V(T_r)$, independently of $A \subseteq V(H)$ and of all moves in other copies.
+\end{lemma}
+
+\begin{proof}
+For (i), $N[y_i] = \{x_i, y_i\}$, $N(y_i) = \{x_i\}$, and $N(x_i) = \{r, y_i\}$.
+Since $x_i, y_i \notin A$ and $y_i \notin P$, the vertex $y_i$ is marked iff $x_i \in P$, and $x_i$ is marked iff $r \in P$.
+Thus $N[y_i] \subseteq M$ iff $r, x_i \in P$.
+Part~(ii) is identical using $N[v] = \{u, v\}$, $N(v) = \{u\}$, and $N(u) = \{z, v\}$.
+For (iii), $N[t] = \{z, t\}$, $N(t) = \{z\}$, and $N(z) = \{r, t, u\}$.
+Since $z, t \notin A$ and $t \notin P$, the vertex $t$ is marked iff $z \in P$, and $z$ is marked iff $\{r, u\} \cap P \neq \emptyset$.
+\end{proof}
+
+In every completed game on $X(H) \mid A$, property~(c) of Section~\ref{sec:prelim} forces all five supports $x_1, x_2, x_3, z, u$ in each copy $T_r$ to be played, since they are the unique neighbours of the five leaves $y_1, y_2, y_3, t, v \notin A$.
+Moreover, consider the four-vertex set $\{r, y_1, y_2, y_3\}$: if $r$ is never played, then for each $i \in \{1,2,3\}$ the vertex $x_i \notin A$ has only $r$ and $y_i$ as neighbours, so all three leaves $y_1, y_2, y_3$ must be played.
+Consequently, if $c_Y$ denotes the number of leaves from $\{y_1, y_2, y_3\}$ played in $T_r$, then the total number of moves played in $\{r, y_1, y_2, y_3\}$ is at least $\min(3, 1 + c_Y)$:
+\begin{equation}\label{eq:ycount}
+c_Y \ge 2 \implies |P \cap \{r, y_1, y_2, y_3\}| \ge 3, \qquad
+c_Y \ge 1 \implies |P \cap \{r, y_1, y_2, y_3\}| \ge 2.
+\end{equation}
+
+In each copy $T_r$, Staller plays $t$ and tracks two tasks, summarized in Table~\ref{tab:tasks}, where moves by either player count toward the task parameters.
+For a task with wanted leaf set $W$, target $h$, and blocker set $B$, let $c = |P \cap W|$ and $e = |P \cap B|$.
+Note that the sets $\{t\}$, $W_Y \cup B_Y = \{r, x_1, x_2, x_3, y_1, y_2, y_3\}$, and $W_V \cup B_V = \{z, u, v\}$ are pairwise disjoint.
+
+\begin{table}[ht]
+\centering
+\caption{Tasks maintained by Staller inside each copy $T_r$ of $T$.}
+\label{tab:tasks}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Task & Wanted leaves $W$ & Target $h$ & Blockers $B$ \\
+\midrule
+$Y$ & $\{y_1, y_2, y_3\}$ & $2$ & $\{r, x_1, x_2, x_3\}$ \\
+$V$ & $\{v\}$ & $1$ & $\{z, u\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Call a task \emph{finished} if $c \ge h$ and \emph{unfinished} otherwise.
+By Lemma~\ref{lem:legality}(i)--(ii), inside task $Y$ at most $\max(0, e-1)$ unplayed leaves are illegal (since $r$ must be played for any $y_i$ to become illegal, and each additional blocker $x_i$ forbids at most one $y_i$), so at least
+\begin{equation}\label{eq:ylegal}
+3 - c - \max(0, e-1)
+\end{equation}
+leaves in $W_Y$ are legal.
+Inside task $V$, if $c = 0$ and $e \le 1$, then $z$ and $u$ are not both played, so $v$ is legal.
+
+If Staller guarantees that $t$ is played and both targets are met in $T_r$, then by~\eqref{eq:ycount} the copy receives at least $5 + 1 + 3 + 1 = 10$ moves.
+If instead one target is reduced by $1$ (to $h_Y = 1, h_V = 1$, or to $h_Y = 2, h_V = 0$), the copy still receives at least $5 + 1 + 2 + 1 = 9$ or $5 + 1 + 3 + 0 = 9$ moves, respectively.
+
+We say a task is \emph{ordinary} if $e \le c$ whenever $c < h$, and \emph{delayed} if $e = 1$ and $c = 0$ (so it is unfinished).
+At the start of each Dominator turn, every copy is assigned one of four states:
+\begin{itemize}
+\item \emph{Fresh}: $P \cap V(T_r) = \emptyset$.
+\item \emph{Normal}: $t \in P$ and both tasks $Y$ and $V$ are ordinary (with targets $h_Y = 2$, $h_V = 1$).
+\item \emph{Waiting}: $t \in P$, one task is delayed ($e = 1$, $c = 0$), and the other task is ordinary (with $h_Y = 2$, $h_V = 1$).
+\item \emph{Reduced}: $t \in P$, one task has its target reduced by $1$, and the other task is ordinary. If $V$ is reduced ($h_V = 0$), it is already finished. If $Y$ is reduced ($h_Y = 1$), we require $e \le 2$ whenever $c = 0$.
+\end{itemize}
+
+First note the \emph{ordinary reply rule}: if Dominator plays a blocker in an unfinished ordinary task, its parameter $e$ increases to at most $c + 1$ while $c < h$.
+For task $Y$, we have $c \in \{0, 1\}$, so~\eqref{eq:ylegal} leaves at least $3 - c - \max(0, c) = 3 - 2c \ge 1$ legal leaf in $W_Y$.
+For task $V$, we have $c = 0$ and $e = 1$, so $v$ is legal.
+Staller plays such a wanted leaf, increasing $c$ by $1$ and restoring $e \le c$ (or finishing the task).
+Similarly, in a Reduced copy with unfinished task $Y$ ($h_Y = 1$, $c = 0$, $e \le 2$), if Dominator plays a blocker of $Y$, then $e$ becomes at most $3$ while $c = 0$, so~\eqref{eq:ylegal} leaves at least $3 - 0 - 2 = 1$ legal leaf in $W_Y$; Staller plays it and finishes $Y$, keeping the copy permanently in state Reduced (note that once $c_Y \ge 1$ is reached, $e_Y$ may already exceed $c_Y$, so the copy is never converted back to Normal).
+
+\begin{proposition}[Lower bound]\label{prop:lower}
+For every finite simple graph $H$ on $k \ge 1$ vertices and every $A \subseteq V(H)$,
+\[
+\gamma_{Lg}(X(H) \mid A) \ge \left\lfloor \frac{19k}{2} \right\rfloor
+\qquad\text{and}\qquad
+\gamma'_{Lg}(X(H) \mid A) \ge \left\lceil \frac{19k}{2} \right\rceil.
+\]
+\end{proposition}
+
+\begin{proof}
+Partition the $k$ copies of $T$ into $\lfloor k/2 \rfloor$ pairs; if $k$ is odd, pair the remaining singleton copy with a fictitious partner that is permanently in state Normal and never receives moves.
+We require the following \emph{pair invariant} at the start of every Dominator turn: each pair consists either of any two states from $\{\text{Fresh}, \text{Normal}, \text{Waiting}\}$, or of one Reduced copy together with one Normal copy.
+
+Whenever the invariant holds and some copy is Fresh or has an unfinished task, a legal move exists inside that copy: in a Fresh copy, $t$ is legal by Lemma~\ref{lem:legality}(iii); in an unfinished ordinary task, $e \le c < h$, so~\eqref{eq:ylegal} gives at least $2$ legal leaves for $Y$ and $v$ is legal for $V$; in a delayed task, $e = 1, c = 0$, giving $3$ legal leaves for $Y$ or legal $v$ for $V$; in a reduced unfinished task $Y$, $e \le 2, c = 0$, giving at least $2$ legal leaves in $W_Y$.
+We call choosing such a move (playing $t$ in a Fresh copy, which becomes Normal, or playing a wanted leaf in an unfinished task, which turns a Waiting copy Normal when applied to its delayed task and keeps a Reduced copy permanently Reduced when applied to its reduced $Y$ task) a \emph{spare move}.
+Observe that a spare move always preserves the pair invariant, because changing a Fresh or Waiting copy to Normal keeps every allowed pair type allowed, and keeping a Reduced copy Reduced leaves its $\{\text{Reduced}, \text{Normal}\}$ pair unchanged.
+
+Staller responds to each move $w$ by Dominator, say in copy $C$ belonging to a pair $(C, C')$, as follows:
+\begin{enumerate}
+\item \emph{First entry to a Fresh copy $C$.}
+If $w = t$, then $C$ becomes Normal and Staller takes a spare move (in any copy where one exists, or any legal move once all targets across all copies are met).
+If $w \neq t$, then $|P \cap V(C)| = 1$, so $z$ and $\{r, u\}$ cannot both lie in $P$; by Lemma~\ref{lem:legality}(iii), $t$ is legal and Staller plays $t$.
+If $w$ is a blocker of $Y$ or $V$, then $C$ becomes Waiting (with that task delayed, $e = 1, c = 0$, and the other task ordinary); otherwise $w$ is a wanted leaf and $C$ becomes Normal.
+Since the partner $C'$ could not have been Reduced (as $C$ was Fresh), the pair invariant is preserved.
+
+\item \emph{Blocker in a delayed task of a Waiting copy $C$.}
+Playing this second blocker gives $e = 2$ and $c = 0$ in the delayed task.
+Staller immediately reclassifies $C$ as Reduced by lowering that task's target by $1$ (this reclassification takes effect at once, including if Dominator's move were to terminate the game; if $V$ was delayed, $h_V$ becomes $0$ and $V$ is finished, whereas if $Y$ was delayed, $h_Y$ becomes $1$ and $e = 2, c = 0$ satisfies the Reduced invariant).
+Because $C$ was Waiting, its partner $C'$ is in $\{\text{Fresh}, \text{Waiting}, \text{Normal}\}$.
+Staller spends this turn upgrading $C'$ to Normal: if $C'$ is Fresh, she plays $t$ in $C'$; if $C'$ is Waiting, she plays a wanted leaf of its delayed task (legal since $e = 1, c = 0$); if $C'$ is already Normal, she takes a spare move (or any legal move if all targets are met).
+In every case the resulting pair is $\{\text{Reduced}, \text{Normal}\}$, and $C$ remains permanently Reduced thereafter (so no real pair can ever acquire two reductions).
+
+\item \emph{Blocker in an unfinished ordinary task, or in a reduced unfinished $Y$ task.}
+Staller answers with a wanted leaf of that same task using the ordinary reply rule (or the Reduced-$Y$ reply rule noted above).
+This preserves the state label of $C$ (a Reduced copy remains Reduced even when $Y$ finishes) and leaves $C'$ untouched, preserving the pair invariant.
+
+\item \emph{All other moves by Dominator.}
+These are wanted leaves (a wanted leaf in a delayed task raises $c$ to $1 = e$, turning the copy Normal; a wanted leaf in an unfinished ordinary task preserves $e \le c$ or finishes the task; a wanted leaf in a reduced unfinished $Y$ task finishes $Y$ while keeping the copy permanently Reduced) or moves in finished tasks (including blockers of a finished reduced $Y$ task).
+No defensive reply is needed, so Staller takes a spare move (or any legal move once all targets are met).
+\end{enumerate}
+
+Every mandatory reply in cases~(1)--(3) and every spare move in cases~(1), (2), and~(4) is guaranteed legal whenever any copy is Fresh or has an unfinished task.
+Thus the game cannot terminate on either player's turn while any copy remains Fresh or has an unmet target.
+When the game terminates, every pair satisfies the pair invariant with all targets met: every Normal pair contributes at least $10 + 10 = 20$ moves, and every $\{\text{Reduced}, \text{Normal}\}$ pair contributes at least $9 + 10 = 19$ moves.
+(Notice that the pair invariant permits arbitrary interleaving of Dominator's moves across different pairs.)
+
+Finally, we check the opening moves and parity of $k$:
+\begin{itemize}
+\item If $k = 2m$ is even and Dominator starts, all $m$ pairs begin as $\{\text{Fresh}, \text{Fresh}\}$, satisfying the invariant and yielding at least $19m = \lfloor 19k/2 \rfloor$ moves.
+\item If $k = 2m$ is even and Staller starts, she opens by playing $t$ in one copy of the first pair, creating $\{\text{Normal}, \text{Fresh}\}$ while all remaining pairs are $\{\text{Fresh}, \text{Fresh}\}$. The invariant holds before Dominator's first turn and yields at least $19m = \lceil 19k/2 \rceil$ moves.
+\item If $k = 2m+1$ is odd and Dominator starts, the $m$ real pairs begin as $\{\text{Fresh}, \text{Fresh}\}$ and the singleton pair begins as $\{\text{Fresh}, \text{Normal}\}$ (with the permanently Normal fictitious partner). At termination the singleton copy is Normal or Reduced and contributes at least $9$ moves, giving at least $19m + 9 = \lfloor 19k/2 \rfloor$ moves.
+\item If $k = 2m+1$ is odd and Staller starts, she opens by playing $t$ in the singleton copy, putting it in state Normal. Because a Normal copy never transitions to Waiting or Reduced under rules~(1)--(4) (and the fictitious partner is permanently Normal), the singleton stays Normal throughout and contributes at least $10$ moves at termination, giving at least $19m + 10 = \lceil 19k/2 \rceil$ moves.
+\end{itemize}
+In all four cases the lower bound holds.
+\end{proof}
+
+\section{Upper bound and main theorem}\label{sec:upper}
+
+\begin{proposition}[Upper bound]\label{prop:upper}
+For every finite simple graph $H$ on $k \ge 1$ vertices and every $A \subseteq V(H)$,
+\[
+\gamma_{Lg}(X(H) \mid A) \le \left\lfloor \frac{19k}{2} \right\rfloor
+\qquad\text{and}\qquad
+\gamma'_{Lg}(X(H) \mid A) \le \left\lceil \frac{19k}{2} \right\rceil.
+\]
+\end{proposition}
+
+\begin{proof}
+Consider the pool of $4k$ leaves
+\[
+L = \bigcup_{r \in V(H)} \{y_{r,1}, y_{r,2}, y_{r,3}, t_r\},
+\]
+where the subscripts index the copy $T_r$.
+Each leaf $\ell \in L$ has a unique neighbour (its support) $w(\ell) \in \{x_{r,1}, x_{r,2}, x_{r,3}, z_r\}$, and the map $\ell \mapsto w(\ell)$ is a bijection between $L$ and the set $S_L$ of these $4k$ supports.
+
+Dominator follows a three-phase strategy and never plays a vertex of $L$:
+\begin{enumerate}
+\item \emph{Phase~1:} As long as some root $r \in V(H)$ is legal, Dominator plays a legal root.
+\item \emph{Phase~2:} Once no root is legal, as long as some leaf $\ell \in L$ is legal, Dominator plays its support $w(\ell)$.
+\item \emph{Phase~3:} Once neither a root nor a leaf in $L$ is legal, Dominator plays any legal move.
+\end{enumerate}
+
+Let us verify that Dominator's move in Phase~2 is legal and permanently forbids $\ell$.
+When Phase~1 ends, every root $r \in V(H)$ lies in $F_i^A$, so either $r \in P_i$ (hence $N(r) \subseteq M_i$) or $N[r] \subseteq M_i$.
+In either case, all four pool supports $x_{r,1}, x_{r,2}, x_{r,3}, z_r \in N(r)$ lie in $M_i$, and by monotonicity every vertex of $S_L$ remains marked for the rest of the game.
+Now suppose $\ell \in L$ is legal on Dominator's turn in Phase~2, and write $w = w(\ell) \in S_L$.
+Since $N[\ell] = \{w, \ell\}$ is not contained in $M_i$ and $w \in M_i$, we must have $\ell \notin M_i$.
+Therefore $w \notin P_i$ (otherwise $\ell \in N(w) \subseteq M_i$) and $N[w] \not\subseteq M_i$ (since $\ell \in N[w] \setminus M_i$), so $w$ is legal.
+Playing $w$ marks $\ell$, giving $N[\ell] = \{w, \ell\} \subseteq M_{i+1}$; thus $\ell$ becomes permanently forbidden without ever having been played.
+
+Let $q$ be the number of moves Dominator makes in Phase~1, and let $l$ be the number of moves Dominator makes in Phase~2.
+Let $b$ be the total number of leaves in $L$ played during the game, and let $d = 4k - b$ be the number of leaves in $L$ never played.
+Clearly $q \le |V(H)| = k$.
+Because the map $\ell \mapsto w(\ell)$ is injective and each Phase~2 move eliminates an unplayed leaf $\ell \in L$, we have $l \le d$.
+Dominator never plays in $L$, so all $b$ moves in $L$ are played by Staller.
+By monotonicity, no leaf of $L$ can be played by Staller once Phase~3 begins; hence every Staller move in $L$, other than possibly Staller's very first move in an $S$-game, immediately follows a move of Dominator from Phase~1 or Phase~2.
+Writing $s = 0$ for the $D$-game and $s = 1$ for the $S$-game, we obtain
+\[
+4k - d = b \le q + l + s \le k + d + s.
+\]
+Rearranging gives $2d \ge 3k - s$, so $d \ge \lceil (3k - s)/2 \rceil$.
+Since no vertex of $X(H)$ is played more than once and $|V(X(H))| = 11k$, the total length of the game is at most
+\[
+11k - \left\lceil \frac{3k - s}{2} \right\rceil
+= \left\lfloor \frac{19k + s}{2} \right\rfloor,
+\]
+which equals $\lfloor 19k/2 \rfloor$ for $s = 0$ and $\lceil 19k/2 \rceil$ for $s = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Propositions~\ref{prop:lower} and~\ref{prop:upper}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:refutation}]
+For $k = 2m$ even, Theorem~\ref{thm:main} gives $\gamma_{Lg}(X(H)) = \gamma'_{Lg}(X(H)) = 19m$ on $n = 22m$ vertices, so
+\[
+\gamma_{Lg}(X(H)) - \frac{6}{7}n(X(H)) = 19m - \frac{132m}{7} = \frac{m}{7} > 0.
+\]
+Setting $H = K_2$ ($m = 1$) yields~(i), with the graph properties recorded in Section~\ref{sec:prelim}.
+Setting $H = \overline{K}_{2m}$ or $H = P_{2m}$ yields~(ii), since $\Delta(P_2) = 1$ and $\Delta(P_{2m}) = 2$ for $m \ge 2$, giving $\Delta(X(P_{2m})) = 4 + \Delta(P_{2m})$.
+Any proposed additive constant $C$ is refuted by choosing an integer $m > 7C$.
+\end{proof}
+
+Table~\ref{tab:values} lists exact values of $\gamma_{Lg}(X(H))$ and $\gamma'_{Lg}(X(H))$ for small orders $k$, illustrating the parity behaviour.
+For odd $k = 2m + 1$, we have $7\lfloor 19k/2 \rfloor - 6(11k) = 7(19m + 9) - 66(2m + 1) = m - 3$, so $X(H)$ hits exact equality $66/77 = 6/7$ at $k = 7$ and strictly exceeds $6/7$ for every $k \ge 9$ as well as every even $k \ge 2$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values of Theorem~\ref{thm:main} compared against $\frac{6}{7}n(X(H))$.}
+\label{tab:values}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k = |V(H)|$ & $n = 11k$ & $\gamma_{Lg}$ & $\gamma'_{Lg}$ & $7\gamma_{Lg} - 6n$ & $\gamma_{Lg}/n$ \\
+\midrule
+$1$ & $11$ & $9$ & $10$ & $-3$ & $0.8182$ \\
+$2$ & $22$ & $19$ & $19$ & $+1$ & $0.8636$ \\
+$3$ & $33$ & $28$ & $29$ & $-2$ & $0.8485$ \\
+$7$ & $77$ & $66$ & $67$ & $0$ & $0.8571$ \\
+$8$ & $88$ & $76$ & $76$ & $+4$ & $0.8636$ \\
+$9$ & $99$ & $85$ & $86$ & $+1$ & $0.8586$ \\
+$2m$ & $22m$ & $19m$ & $19m$ & $+m$ & $0.8636$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+The same one-task argument verifies the seven-vertex block $Y = S(K_{1,3})$ of~\cite[Proposition~6.8]{BBGK2019}: applying task $Y$ directly gives $\gamma_{Lg}(Y \mid A) \ge 6$ and $\gamma'_{Lg}(Y \mid A) \ge 6$ (with Staller opening at $y_1$), while the pool $\{y_1, y_2, y_3\}$ with root $r$ forces $2d \ge 2 - s$, hence $d \ge 1$ and length at most $6$, for all $A \subseteq \{r\}$.
+\end{remark}
+
+\section{Computational cross-check and formal verification}\label{sec:verify}
+
+Although the proof of Theorem~\ref{thm:main} is completely self-contained and computer-free, we carried out two independent checks as safeguards against transcription or edge-case errors.
+
+First, a standalone Python verifier supplied under \texttt{verify/} implements the exact rule~\eqref{eq:rules} directly and checks:
+\begin{enumerate}
+\item[(1)] baseline values from~\cite{BBGK2019}, including $K_2$ ($(2,2)$), $C_5$ ($(3,4)$), rooted products $K_2 \circ K_{1,2}$ ($(3,4)$) and $K_3 \circ K_{1,3}$ ($\gamma_{Lg} = 5$), paths $P_2, \dots, P_{10}$, the subdivided star $S(K_{1,3})$ ($(6,6)$ for $A = \emptyset$ and $A = \{r\}$), and $K_2^Y$ ($(12,12)$);
+\item[(2)] exact minimax computations (with verified automorphism canonicalization) confirming $\gamma_{Lg}(T \mid A) = 9$ and $\gamma'_{Lg}(T \mid A) = 10$ for $A \subseteq \{r\}$, and $\gamma_{Lg}(G \mid A) = \gamma'_{Lg}(G \mid A) = 19$ for both $G = X(\overline{K}_2)$ and $G = X(K_2)$ across $A \in \{\emptyset, \{r_1\}, \{r_1, r_2\}\}$;
+\item[(3)] exact verification of Lemma~\ref{lem:legality}, the move count~\eqref{eq:ycount}, and every transition of the four-state pair machine in Proposition~\ref{prop:lower} across all valid single-copy subsets modulo arm symmetry; and
+\item[(4)] structural invariants of $X(H)$ for $H \in \{K_1, \overline{K}_2, K_2, P_4, P_6, P_8, K_3\}$ and the arithmetic bounds of Table~\ref{tab:values} for $1 \le k \le 1000$.
+\end{enumerate}
+
+Second, a complete machine-checked formalization of Theorem~\ref{thm:main} and Corollary~\ref{cor:refutation} in Lean~4.37.1 (\texttt{module} mode, depending only on the core \texttt{Init} library) is supplied under \texttt{lean/}.
+It comprises $4{,}256$ lines across three modules: \texttt{LDomGame/Defs.lean} ($680$ lines), defining simple graphs, exact closed-neighbourhood legality, open-neighbourhood marking, and finite-horizon game values; \texttt{LDomGame/BlockX.lean} ($2{,}906$ lines), proving the repaired permanent-\emph{Reduced} pairing strategy, the three-phase pool upper bound, and the tree-family corollaries; and \texttt{AuditLDomGame.lean} ($670$ lines), unfolding the statements to primitive definitions and proving the exact baseline values $\gamma_{Lg}(K_2) = 2$, $\gamma_{Lg}(P_4) = 3$, and $\gamma_{Lg}(S(K_{1,3})) = \gamma'_{Lg}(S(K_{1,3})) = 6$.
+The six primary exported theorems (paired with eight unfolded and baseline theorems in \texttt{AuditLDomGame}) are:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item {\small\texttt{LDomGame.exact\_gammaLg\_XH}} and {\small\texttt{LDomGame.exact\_gammaLg'\_XH}},
+\item {\small\texttt{LDomGame.not\_conjecture\_6\_7\_connected\_tree}},
+\item {\small\texttt{LDomGame.infinite\_connected\_tree\_19\_22}},
+\item {\small\texttt{LDomGame.infinite\_disconnected\_19\_22}},
+\item {\small\texttt{LDomGame.refutes\_additive\_constant}}.
+\end{itemize}
+All $14$ declarations depend solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorry}, \texttt{native\_decide}, or custom axioms.
+The compiled environment was replayed from scratch using \texttt{leanchecker} (\texttt{--fresh}, $27\,\mathrm{s}$) and independently verified by the external kernel checker \texttt{nanoda\_bin} ($3{,}864$ declarations, no errors).
+
+\section{Concluding remarks}\label{sec:remarks}
+
+It is notable that the single tree $T = X(K_1)$ satisfies $\gamma_{Lg}(T) = 9 < 66/7$, yet because $\gamma'_{Lg}(T) = 10$, joining two copies yields $\gamma_{Lg}(X(K_2)) = 19 > 132/7$.
+At the same time, the parity alternation between $9$ and $10$ yields an asymptotic ratio of $19/22 \approx 0.8636$ rather than $10/11 \approx 0.9091$ (for instance, $k = 3$ gives $28/33 < 6/7$).
+The tree $X(K_2)$ appears to be close to minimal order: an exploratory search over small trees and rooted gadgets (including all trees on at most $12$ vertices and all vertex identifications of two copies of $T$ on $21$ vertices) yielded no counterexample on at most $21$ vertices, though we do not prove that $22$ is the smallest possible order of a counterexample.
+
+Determining the true supremum of $\gamma_{Lg}(G)/n(G)$ over all isolate-free graphs, as well as over connected trees, remains open.
+Likewise, because $X(H)$ always has minimum degree $1$, the question of whether $\gamma_{Lg}(G) \le \frac{6}{7}n(G)$ holds for isolate-free graphs of minimum degree at least $2$ remains open.
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+All finite benchmarks, structural invariants, and state-machine transitions were independently verified by a standalone Python script under \texttt{verify/}, and the main theorem and corollaries were formally verified in Lean~4.37.1 under \texttt{lean/} and replayed with \texttt{leanchecker} and \texttt{nanoda\_bin}.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\small
+
+\setlength{\itemsep}{2pt}
+\bibitem{BBGK2019}
+B.~Bre\v{s}ar, Cs.~Bujt\'{a}s, T.~Gologranc, S.~Klav\v{z}ar, G.~Ko\v{s}mrlj, T.~Marc, B.~Patk\'{o}s, Zs.~Tuza, and M.~Vizer,
+\emph{The variety of domination games},
+Aequationes Math.\ \textbf{93} (2019), 1085--1109,
+\href{https://doi.org/10.1007/s00010-019-00661-w}{doi:10.1007/s00010-019-00661-w},
+\href{https://arxiv.org/abs/1807.02695}{arXiv:1807.02695}.
+
+\bibitem{BKR2010}
+B.~Bre\v{s}ar, S.~Klav\v{z}ar, and D.~F.~Rall,
+\emph{Domination game and an imagination strategy},
+SIAM J.\ Discrete Math.\ \textbf{24} (2010), 979--991.
+
+\bibitem{HKR2017}
+M.~A.~Henning, S.~Klav\v{z}ar, and D.~F.~Rall,
+\emph{The $4/5$ upper bound on the game total domination number},
+Combinatorica \textbf{37} (2017), 223--251.
+
+\bibitem{KWZ2013}
+W.~B.~Kinnersley, D.~B.~West, and R.~Zamani,
+\emph{Extremal problems for game domination number},
+SIAM J.\ Discrete Math.\ \textbf{27} (2013), 2090--2107.
+
+\end{thebibliography}
+
+\end{document}

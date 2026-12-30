@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "title": "A counterexample to the 6/7-conjecture for the L-domination game",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-30",
+    "description": "Self-contained refutation of Conjecture 6.7 of Bresar et al. (Aequationes Math. 93 (2019), 1085-1109; arXiv:1807.02695) with an exact formula gamma_Lg(X(H)|A) = floor(19k/2) and gamma'_Lg(X(H)|A) = ceil(19k/2) for all finite simple graphs H on k >= 1 vertices and all premarked roots A subseteq V(H), yielding a 22-vertex connected tree with gamma_Lg = 19 > 132/7 and infinite connected-tree families with unbounded excess m/7, formally verified in Lean 4.37.1.",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "L-domination game",
+      "domination game",
+      "trees",
+      "counterexample",
+      "Continuation Principle"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original verification code and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/l-domination-game-six-sevenths/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}
